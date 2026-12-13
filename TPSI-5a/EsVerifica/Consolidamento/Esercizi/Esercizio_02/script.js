@@ -8,19 +8,18 @@ const btnReset = document.getElementById("azzera");
 const display = document.getElementById("display");
 let valoreCorrente = 0;
 
-function cambiaDi(valoreCorrente, n) {
-    const nuovoValore = () => { return valoreCorrente + n; };
-    valoreCorrente = nuovoValore.value;
-    display.textContent = valoreCorrente;
+function cambiaDi(n) {
+    valoreCorrente += n;
+    valore.value = valoreCorrente;
 }
 
-function reset(valore) {
-    valore=0
+function reset() {
     valoreCorrente = 0;
+    valore.textContent = valoreCorrente;
 }
 
-btnMeno10.addEventListener("click",cambiaDi(valoreCorrente, -10))
-btnMeno1.addEventListener("click",cambiaDi(valoreCorrente, -1))
-btnPiu1.addEventListener("click",cambiaDi(valoreCorrente, 1))
-btnPiu10.addEventListener("click",cambiaDi(valoreCorrente, 10))
-btnReset.addEventListener("click",reset(valoreCorrente))
+btnMeno10.addEventListener("click", () => cambiaDi(-10));
+btnMeno1.addEventListener("click", () => cambiaDi(-1));
+btnPiu1.addEventListener("click", () => cambiaDi(1));
+btnPiu10.addEventListener("click", () => cambiaDi(10));
+btnReset.addEventListener("click", reset);
