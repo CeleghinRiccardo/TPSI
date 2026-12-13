@@ -56,6 +56,7 @@ function traduci() {
 
 btnTraduci.addEventListener("click", traduci);
 parola.addEventListener("input", traduci);
+lingua.addEventListener("input", traduci);
 
 
 
